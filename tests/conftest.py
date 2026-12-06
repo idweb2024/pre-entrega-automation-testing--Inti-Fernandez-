@@ -4,6 +4,9 @@ from selenium.webdriver.chrome.service import Service
 import pathlib
 import pytest_html
 import os
+import re
+from datetime import datetime
+
 
 target = pathlib.Path('reports/screens')
 target.mkdir(parents=True, exist_ok=True)
@@ -16,7 +19,10 @@ def pytest_runtest_makereport(item, call):
     if report.when == 'call' and report.failed: 
         driver = item.funcargs.get('driver')
         if driver: 
-            file_name = target / f"{item.name}.png" 
+            fecha_hora = datetime.now().strftime('%Y%m%d_%H%M%S')
+            nombre = re.sub(r'[^\w-]', '_', item.name)
+            file_name = target / f"{nombre}_{fecha_hora}.png"
+            
             driver.save_screenshot(str(file_name)) 
 
             extras = getattr(report, 'extras', [])

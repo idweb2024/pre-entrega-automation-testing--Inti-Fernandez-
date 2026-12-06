@@ -41,7 +41,7 @@ def after_step(context, step):
     """Si un paso falla, guarda una captura en reports/screens/."""
     if step.status in ('failed', 'error') and hasattr(context, 'driver'):
         nombre = re.sub(r'[^\w-]', '_', step.name)
-        hora = datetime.now().strftime('%H%M%S')
+        hora = datetime.now().strftime('%Y%m%d_%H%M%S')
         archivo = SCREEN_DIR / f"{nombre}_{hora}.png"
         context.driver.save_screenshot(str(archivo))
         logger.error("Paso fallido: %s - captura en %s", step.name, archivo)
