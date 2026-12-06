@@ -98,10 +98,10 @@ El pipeline está definido en `.github/workflows/ci.yml` y se ejecuta automátic
 
 1. Descarga el código y prepara Python 3.14 (con caché de `pip` para acelerar las siguientes corridas).
 2. Instala las dependencias de `requirements.txt`.
-3. Ejecuta `pytest`: la suite completa de UI, API y BDD (21 tests, alrededor de 45 segundos).
+3. Ejecuta `pytest --reruns 1 --reruns-delay 2`: la suite completa de UI, API y BDD (21 tests, alrededor de 45 segundos). Si un test falla, se reintenta una vez a los 2 segundos, para que una demora momentánea del sitio no ponga el pipeline en rojo. Los reintentos quedan contados en el reporte (**Reruns**).
 4. Sube como artefactos la carpeta `reports/` (`reportes`) y la carpeta `logs/` (`suite-log`), **aunque algún test haya fallado** (`if: always()`), y los conserva durante 90 días.
 
-Si falla cualquier test, el pipeline queda en rojo y el badge del principio de este README lo refleja.
+Si un test falla también en el reintento, el pipeline queda en rojo y el badge del principio de este README lo refleja.
 
 Detalles de configuración:
 
@@ -138,7 +138,7 @@ Cómo leer un fallo: la línea marcada con `>` es la que falló y las líneas co
 
 ### Capturas de pantalla
 
-Se guardan solo cuando algo falla, en `reports/screens/`, con el nombre del test (o del paso de Behave), la fecha y la hora, así una nueva falla no pisa la captura anterior:
+Se guardan solo cuando algo falla, ya sea en el test o en su preparación (por ejemplo, el login dentro de un fixture), en `reports/screens/`, con el nombre del test (o del paso de Behave), la fecha y la hora, así una nueva falla no pisa la captura anterior:
 
 ```
 test_falla_a_proposito_20261124_193820.png
