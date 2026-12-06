@@ -1,4 +1,4 @@
-# Selectores utilizados — Proyecto Pre-Entrega (SauceDemo)
+# Selectores utilizados — Proyecto Final (SauceDemo)
 
 **Jerarquía aplicada:** `ID` → `data-test` → `name` → `Clase`
 
