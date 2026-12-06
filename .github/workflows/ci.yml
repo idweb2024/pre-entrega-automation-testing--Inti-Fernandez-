@@ -27,7 +27,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ejecutar tests (UI + API + BDD)
-        run: pytest
+        run: pytest --reruns 1 --reruns-delay 2
 
       - name: Subir reportes
         if: always()

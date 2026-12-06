@@ -16,8 +16,8 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     
-    if report.when == 'call' and report.failed: 
-        driver = item.funcargs.get('driver')
+    if report.when in ('setup', 'call') and report.failed:
+        driver = getattr(item, 'driver', None)
         if driver: 
             fecha_hora = datetime.now().strftime('%Y%m%d_%H%M%S')
             nombre = re.sub(r'[^\w-]', '_', item.name)
@@ -30,7 +30,7 @@ def pytest_runtest_makereport(item, call):
             report.extras = extras
 
 @pytest.fixture
-def driver():
+def driver(request):
     opciones = webdriver.ChromeOptions()
     opciones.add_experimental_option("prefs", {
         "credentials_enable_service": False,
@@ -47,5 +47,6 @@ def driver():
     if not os.environ.get("CI"):
         driver.maximize_window()
     driver.implicitly_wait(5)
+    request.node.driver = driver
     yield driver
     driver.quit()
