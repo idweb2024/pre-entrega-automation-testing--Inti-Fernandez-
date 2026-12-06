@@ -1,6 +1,6 @@
 # Proyecto Final Automation Testing — Inti Fernández
 
-![CI Status](https://github.com/idweb2024/pre-entrega-automation-testing--Inti-Fernandez-/actions/workflows/ci.yml/badge.svg?branch=feature/ci-cd)
+![CI Status](https://github.com/idweb2024/proyecto-final-automation-testing-inti-fernandez/actions/workflows/ci.yml/badge.svg)
 
 ## Propósito del proyecto
 
